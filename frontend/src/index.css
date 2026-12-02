@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap");
+@import "tailwindcss";
+
+/* Identidad visual del portal (G7). Los módulos usan estos tokens para verse como un solo sitio. */
+@theme {
+  --font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-terracota-50: #fbf3ef;
+  --color-terracota-100: #f5e0d6;
+  --color-terracota-600: #9c3d24;
+  --color-terracota-700: #7a2e1d;
+  --color-terracota-900: #3d160d;
+  --color-maiz-300: #f6d98a;
+  --color-maiz-400: #f2c14e;
+  --color-maiz-500: #e0a91f;
+  --color-crema: #fffaf2;
+  --color-tinta: #2b211c;
+  --color-whatsapp: #1f8f4e;
+}
+
+
+/* Texto base más grande: público adulto mayor. */
+html { font-size: 112.5%; }
+body { @apply bg-crema text-tinta font-sans antialiased; }
+
+:focus-visible { outline: 3px solid var(--color-maiz-500); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,25 @@
+# Secretos y entornos locales: NUNCA se suben
+.env
+.env.*
+!.env.example
+
+# Dependencias y compilados
+/backend/vendor/
+/frontend/node_modules/
+/frontend/dist/
+
+# Laravel: archivos generados en ejecución
+/backend/storage/*.key
+/backend/storage/framework/cache/data/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/storage/logs/*
+/backend/bootstrap/cache/*.php
+/backend/database/*.sqlite
+/backend/public/storage
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
