@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#3f2a1c"/>
+  <!-- telar: marco + hilos cruzados, marca propia de Tejiendo Oportunidades -->
+  <rect x="10" y="12" width="44" height="40" rx="3" fill="none" stroke="#f3e8d6" stroke-width="3"/>
+  <g stroke="#c08f57" stroke-width="2.2">
+    <line x1="18" y1="12" x2="18" y2="52"/>
+    <line x1="27" y1="12" x2="27" y2="52"/>
+    <line x1="36" y1="12" x2="36" y2="52"/>
+    <line x1="45" y1="12" x2="45" y2="52"/>
+  </g>
+  <g stroke="#a44b2c" stroke-width="2.6">
+    <line x1="10" y1="22" x2="54" y2="22"/>
+    <line x1="10" y1="32" x2="54" y2="32"/>
+    <line x1="10" y1="42" x2="54" y2="42"/>
+  </g>
+</svg>

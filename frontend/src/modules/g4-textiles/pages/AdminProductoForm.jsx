@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useAuth } from '../../../core/auth/AuthContext'
+import '../g4-textiles.css'
 import {
   actualizarProducto, actualizarVariante, crearImagen, crearProducto, crearVariante,
   eliminarImagen, eliminarVariante, marcarImagenPrincipal, obtenerCategorias, obtenerColores,
@@ -87,59 +88,56 @@ export default function AdminProductoForm() {
   if (!esNuevo && !detalle) return <p>Cargando...</p>
 
   return (
-    <div className="max-w-3xl">
-      <Link to="/textiles/admin/productos" className="text-sm text-stone-500 hover:underline">← Volver a mis prendas</Link>
-      <h1 className="mt-2 font-display text-2xl font-extrabold">{esNuevo ? 'Nueva prenda' : `Editar: ${form.nombre}`}</h1>
+    <div className="mx-auto max-w-3xl">
+      <Link to="/textiles/admin/productos" className="text-sm" style={{ color: 'var(--g4-600)' }}>← Volver a mis prendas</Link>
+      <h1 className="mt-2 text-2xl font-extrabold">{esNuevo ? 'Nueva prenda' : `Editar: ${form.nombre}`}</h1>
 
-      {error && <p role="alert" className="mt-3 rounded-xl bg-red-50 p-3 text-red-800">{error}</p>}
+      {error && <p role="alert" className="g4t-card mt-3 p-3" style={{ background: '#f6e3dc', color: 'var(--g4-900)' }}>{error}</p>}
 
-      <form onSubmit={guardar} className="mt-5 space-y-4 rounded-2xl bg-white p-6 ring-1 ring-stone-200">
+      <form onSubmit={guardar} className="g4t-card mt-5 space-y-4 p-6">
         <div>
-          <label className="mb-1 block text-sm font-bold">Código del emprendedor (id)</label>
-          <input
-            type="number" required value={form.id_emprendedor} onChange={cambiar('id_emprendedor')}
-            className="w-full rounded-xl border border-stone-300 px-3 py-2"
-          />
-          <p className="mt-1 text-xs text-stone-500">
+          <label className="g4t-label">Código del emprendedor (id)</label>
+          <input type="number" required value={form.id_emprendedor} onChange={cambiar('id_emprendedor')} className="g4t-input" />
+          <p className="mt-1 text-xs" style={{ color: 'var(--g4-600)' }}>
             Debe ser un emprendedor del bloque 4. {user?.id_emprendedor ? `Tu perfil: #${user.id_emprendedor}.` : ''}
           </p>
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-bold">Nombre</label>
-          <input type="text" required maxLength={150} value={form.nombre} onChange={cambiar('nombre')} className="w-full rounded-xl border border-stone-300 px-3 py-2" />
+          <label className="g4t-label">Nombre</label>
+          <input type="text" required maxLength={150} value={form.nombre} onChange={cambiar('nombre')} className="g4t-input" />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-bold">Descripción</label>
-          <textarea value={form.descripcion} onChange={cambiar('descripcion')} rows={3} className="w-full rounded-xl border border-stone-300 px-3 py-2" />
+          <label className="g4t-label">Descripción</label>
+          <textarea value={form.descripcion} onChange={cambiar('descripcion')} rows={3} className="g4t-input" />
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="mb-1 block text-sm font-bold">Categoría</label>
-            <select value={form.id_categoria} onChange={cambiar('id_categoria')} className="w-full rounded-xl border border-stone-300 px-3 py-2">
+            <label className="g4t-label">Categoría</label>
+            <select value={form.id_categoria} onChange={cambiar('id_categoria')} className="g4t-input">
               <option value="">Sin categoría</option>
               {categorias.map((c) => <option key={c.id_categoria} value={c.id_categoria}>{c.nombre}</option>)}
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-sm font-bold">Fibra</label>
-            <input type="text" placeholder="alpaca, oveja, cuero..." value={form.fibra} onChange={cambiar('fibra')} className="w-full rounded-xl border border-stone-300 px-3 py-2" />
+            <label className="g4t-label">Fibra</label>
+            <input type="text" placeholder="alpaca, oveja, cuero..." value={form.fibra} onChange={cambiar('fibra')} className="g4t-input" />
           </div>
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-bold">Cuidados</label>
-          <input type="text" value={form.cuidados} onChange={cambiar('cuidados')} className="w-full rounded-xl border border-stone-300 px-3 py-2" />
+          <label className="g4t-label">Cuidados</label>
+          <input type="text" value={form.cuidados} onChange={cambiar('cuidados')} className="g4t-input" />
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-bold">Precio base (S/)</label>
-          <input type="number" step="0.01" min="0" required value={form.precio_base} onChange={cambiar('precio_base')} className="w-40 rounded-xl border border-stone-300 px-3 py-2" />
+          <label className="g4t-label">Precio base (S/)</label>
+          <input type="number" step="0.01" min="0" required value={form.precio_base} onChange={cambiar('precio_base')} className="g4t-input w-40" />
         </div>
 
-        <button type="submit" disabled={guardando} className="rounded-xl bg-terracota-700 px-5 py-2.5 font-bold text-white hover:bg-terracota-800 disabled:opacity-50">
+        <button type="submit" disabled={guardando} className="g4t-boton">
           {guardando ? 'Guardando...' : esNuevo ? 'Crear prenda' : 'Guardar cambios'}
         </button>
       </form>
@@ -164,19 +162,23 @@ function SeccionMateriales({ materiales, seleccion, onCambiar, onGuardar }) {
   const alternar = (id) => onCambiar((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]))
 
   return (
-    <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-stone-200">
-      <h2 className="mb-3 font-display text-lg font-extrabold">Materiales</h2>
+    <section className="g4t-card mt-6 p-6">
+      <h2 className="mb-3 text-lg font-extrabold">Materiales</h2>
       <div className="flex flex-wrap gap-2">
-        {materiales.map((m) => (
-          <button
-            key={m.id_material} type="button" onClick={() => alternar(m.id_material)}
-            className={`rounded-full border-2 px-3 py-1 text-sm font-semibold ${seleccion.includes(m.id_material) ? 'border-terracota-700 bg-terracota-700 text-white' : 'border-stone-300'}`}
-          >
-            {m.nombre}
-          </button>
-        ))}
+        {materiales.map((m) => {
+          const activo = seleccion.includes(m.id_material)
+          return (
+            <button
+              key={m.id_material} type="button" onClick={() => alternar(m.id_material)}
+              className="rounded-full border-2 px-3 py-1 text-sm font-semibold"
+              style={activo ? { borderColor: 'var(--g4-700)', background: 'var(--g4-700)', color: '#fff' } : { borderColor: 'var(--g4-arena-200)' }}
+            >
+              {m.nombre}
+            </button>
+          )
+        })}
       </div>
-      <button type="button" onClick={onGuardar} className="mt-3 rounded-xl bg-stone-800 px-4 py-2 text-sm font-bold text-white">Guardar materiales</button>
+      <button type="button" onClick={onGuardar} className="g4t-boton-secundario mt-3 text-sm">Guardar materiales</button>
     </section>
   )
 }
@@ -219,19 +221,19 @@ function SeccionVariantes({ idProducto, variantes, tallas, colores, onCambio, se
   }
 
   return (
-    <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-stone-200">
-      <h2 className="mb-3 font-display text-lg font-extrabold">Tallas, colores y stock</h2>
+    <section className="g4t-card mt-6 p-6">
+      <h2 className="mb-3 text-lg font-extrabold">Tallas, colores y stock</h2>
 
       {variantes.length > 0 && (
-        <table className="mb-4 w-full text-left text-sm">
-          <thead className="text-xs uppercase text-stone-500"><tr><th>Talla</th><th>Color</th><th>Stock</th><th>Extra S/</th><th></th></tr></thead>
+        <table className="g4t-tabla mb-4 w-full text-left text-sm">
+          <thead><tr><th>Talla</th><th>Color</th><th>Stock</th><th>Extra S/</th><th></th></tr></thead>
           <tbody>
             {variantes.map((v) => (
-              <tr key={v.id_variante} className="border-t border-stone-100">
-                <td className="py-2">{v.talla?.codigo || '—'}</td>
+              <tr key={v.id_variante} className="border-t" style={{ borderColor: 'var(--g4-arena-200)' }}>
+                <td>{v.talla?.codigo || '—'}</td>
                 <td>{v.color?.nombre || '—'}</td>
                 <td>
-                  <input type="number" min="0" defaultValue={v.stock} onBlur={(e) => actualizarStock(v, e.target.value)} className="w-20 rounded-lg border border-stone-300 px-2 py-1" />
+                  <input type="number" min="0" defaultValue={v.stock} onBlur={(e) => actualizarStock(v, e.target.value)} className="g4t-input w-20" />
                 </td>
                 <td>{Number(v.precio_adicional).toFixed(2)}</td>
                 <td><button type="button" onClick={() => borrar(v.id_variante)} className="font-semibold text-red-700">Quitar</button></td>
@@ -243,28 +245,28 @@ function SeccionVariantes({ idProducto, variantes, tallas, colores, onCambio, se
 
       <form onSubmit={agregar} className="flex flex-wrap items-end gap-3">
         <div>
-          <label className="mb-1 block text-xs font-bold">Talla</label>
-          <select value={nueva.id_talla} onChange={(e) => setNueva((n) => ({ ...n, id_talla: e.target.value }))} className="rounded-lg border border-stone-300 px-2 py-1.5">
+          <label className="g4t-label">Talla</label>
+          <select value={nueva.id_talla} onChange={(e) => setNueva((n) => ({ ...n, id_talla: e.target.value }))} className="g4t-input">
             <option value="">Sin talla</option>
             {tallas.map((t) => <option key={t.id_talla} value={t.id_talla}>{t.codigo}</option>)}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-bold">Color</label>
-          <select value={nueva.id_color} onChange={(e) => setNueva((n) => ({ ...n, id_color: e.target.value }))} className="rounded-lg border border-stone-300 px-2 py-1.5">
+          <label className="g4t-label">Color</label>
+          <select value={nueva.id_color} onChange={(e) => setNueva((n) => ({ ...n, id_color: e.target.value }))} className="g4t-input">
             <option value="">Sin color</option>
             {colores.map((c) => <option key={c.id_color} value={c.id_color}>{c.nombre}</option>)}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-xs font-bold">Stock</label>
-          <input type="number" min="0" required value={nueva.stock} onChange={(e) => setNueva((n) => ({ ...n, stock: e.target.value }))} className="w-24 rounded-lg border border-stone-300 px-2 py-1.5" />
+          <label className="g4t-label">Stock</label>
+          <input type="number" min="0" required value={nueva.stock} onChange={(e) => setNueva((n) => ({ ...n, stock: e.target.value }))} className="g4t-input w-24" />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-bold">Precio extra S/</label>
-          <input type="number" min="0" step="0.01" value={nueva.precio_adicional} onChange={(e) => setNueva((n) => ({ ...n, precio_adicional: e.target.value }))} className="w-28 rounded-lg border border-stone-300 px-2 py-1.5" />
+          <label className="g4t-label">Precio extra S/</label>
+          <input type="number" min="0" step="0.01" value={nueva.precio_adicional} onChange={(e) => setNueva((n) => ({ ...n, precio_adicional: e.target.value }))} className="g4t-input w-28" />
         </div>
-        <button type="submit" className="rounded-lg bg-stone-800 px-4 py-2 text-sm font-bold text-white">Agregar variante</button>
+        <button type="submit" className="g4t-boton-secundario text-sm">Agregar variante</button>
       </form>
     </section>
   )
@@ -287,17 +289,21 @@ function SeccionImagenes({ idProducto, imagenes, onCambio, setError }) {
   }
 
   return (
-    <section className="mt-6 rounded-2xl bg-white p-6 ring-1 ring-stone-200">
-      <h2 className="mb-3 font-display text-lg font-extrabold">Imágenes</h2>
+    <section className="g4t-card mt-6 p-6">
+      <h2 className="mb-3 text-lg font-extrabold">Imágenes</h2>
 
       {imagenes.length > 0 && (
         <div className="mb-4 flex flex-wrap gap-3">
           {imagenes.map((img) => (
             <div key={img.id_imagen} className="w-28">
-              <img src={img.url_imagen} alt={img.texto_alternativo} className={`aspect-square w-full rounded-xl object-cover ${img.es_principal ? 'ring-2 ring-terracota-700' : ''}`} />
+              <img
+                src={img.url_imagen} alt={img.texto_alternativo}
+                className="aspect-square w-full rounded-xl object-cover"
+                style={img.es_principal ? { outline: `2px solid var(--g4-oxido)` } : undefined}
+              />
               <div className="mt-1 flex justify-between text-xs">
                 {!img.es_principal && (
-                  <button type="button" onClick={() => marcarImagenPrincipal(idProducto, img.id_imagen).then(onCambio)} className="text-terracota-700">Principal</button>
+                  <button type="button" onClick={() => marcarImagenPrincipal(idProducto, img.id_imagen).then(onCambio)} style={{ color: 'var(--g4-oxido)' }}>Principal</button>
                 )}
                 <button type="button" onClick={() => eliminarImagen(idProducto, img.id_imagen).then(onCambio)} className="text-red-700">Quitar</button>
               </div>
@@ -307,17 +313,17 @@ function SeccionImagenes({ idProducto, imagenes, onCambio, setError }) {
       )}
 
       <form onSubmit={agregar} className="flex flex-wrap items-end gap-3">
-        <div className="flex-1 min-w-48">
-          <label className="mb-1 block text-xs font-bold">URL de la imagen</label>
-          <input type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." className="w-full rounded-lg border border-stone-300 px-2 py-1.5" />
+        <div className="min-w-48 flex-1">
+          <label className="g4t-label">URL de la imagen</label>
+          <input type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." className="g4t-input" />
         </div>
-        <div className="flex-1 min-w-48">
-          <label className="mb-1 block text-xs font-bold">Texto alternativo</label>
-          <input type="text" required value={alt} onChange={(e) => setAlt(e.target.value)} placeholder="Chalina roja de alpaca" className="w-full rounded-lg border border-stone-300 px-2 py-1.5" />
+        <div className="min-w-48 flex-1">
+          <label className="g4t-label">Texto alternativo</label>
+          <input type="text" required value={alt} onChange={(e) => setAlt(e.target.value)} placeholder="Chalina roja de alpaca" className="g4t-input" />
         </div>
-        <button type="submit" className="rounded-lg bg-stone-800 px-4 py-2 text-sm font-bold text-white">Agregar imagen</button>
+        <button type="submit" className="g4t-boton-secundario text-sm">Agregar imagen</button>
       </form>
-      <p className="mt-2 text-xs text-stone-500">
+      <p className="mt-2 text-xs" style={{ color: 'var(--g4-600)' }}>
         Por ahora se pega la URL de una imagen ya subida (ej. a un hosting de imágenes). La carga de archivos directa queda pendiente.
       </p>
     </section>
