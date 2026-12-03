@@ -1,0 +1,202 @@
+/*
+ * Movimiento del módulo G2 · Sabores y Tradiciones del Cusco.
+ * Todo vive bajo la clase .g2 para no afectar al núcleo ni a otros grupos.
+ * Con "reducir movimiento" activo, el index.css del núcleo anula animaciones y transiciones:
+ * por eso cada estado por defecto (sin animar) ya es visible y legible.
+ */
+
+.g2 {
+  --g2-salida: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.g2 ::selection {
+  background: var(--color-maiz-300);
+  color: var(--color-terracota-900);
+}
+
+/* ---------- Entrada de página: solo opacidad, sin desplazamiento ---------- */
+.g2-pagina {
+  animation: g2-fundido 260ms var(--g2-salida) both;
+}
+
+@keyframes g2-fundido {
+  from { opacity: 0; }
+}
+
+/* ---------- Momento principal: vapor que sube de la olla, una sola vez ---------- */
+.g2-olla {
+  color: var(--color-maiz-300);
+}
+
+.g2-vapor path {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 0;
+  opacity: 0.75;
+  animation: g2-vapor 1800ms var(--g2-salida) both;
+}
+.g2-vapor path:nth-child(2) { animation-delay: 180ms; }
+.g2-vapor path:nth-child(3) { animation-delay: 360ms; }
+
+@keyframes g2-vapor {
+  from {
+    stroke-dashoffset: 120;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  60% { opacity: 0.95; }
+}
+
+.g2-olla-cuerpo {
+  animation: g2-asentar 700ms var(--g2-salida) both;
+}
+
+@keyframes g2-asentar {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* ---------- La llama del muro inca (franja pegada abajo, ver CaminoLlama.jsx) ----------
+ * La posición la fija el scroll (JS). Patas y bamboleo SOLO mientras hay scroll (.g2-caminando):
+ * cuando el visitante deja de mover la página, la llama queda quieta. */
+.g2-camino-llama {
+  left: 0;
+  transform: translateX(16px); /* sitio de descanso (y estado con "reducir movimiento") */
+  will-change: transform;
+}
+
+.g2-pata {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.g2-caminando .g2-pata {
+  animation: g2-paso 480ms ease-in-out infinite;
+}
+.g2-caminando .g2-pata-b {
+  animation-delay: -240ms;
+}
+.g2-caminando svg {
+  animation: g2-bamboleo 480ms ease-in-out infinite;
+}
+
+@keyframes g2-paso {
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes g2-bamboleo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* ---------- Grid: los nuevos platos llegan en cascada (máx. ~0,4 s en total) ---------- */
+.g2-llega {
+  animation: g2-llega 420ms var(--g2-salida) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 45ms);
+}
+
+@keyframes g2-llega {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Mientras llega un filtro nuevo, lo anterior se queda pero se atenúa. */
+.g2-grid {
+  transition: opacity 200ms ease, filter 200ms ease;
+}
+.g2-grid[aria-busy='true'] {
+  opacity: 0.5;
+  filter: saturate(0.6);
+}
+
+/* ---------- Tarjeta de plato: la tarjeta queda quieta, se mueve la foto (hijo) ---------- */
+.g2-plato {
+  transition: box-shadow 260ms var(--g2-salida);
+}
+.g2-plato:hover,
+.g2-plato:focus-within {
+  box-shadow: 0 22px 40px -22px rgb(61 22 13 / 0.55);
+}
+.g2-plato-foto {
+  transition: transform 600ms var(--g2-salida);
+}
+.g2-plato:hover .g2-plato-foto {
+  transform: scale(1.04);
+}
+.g2-plato:focus-within {
+  outline: 3px solid var(--color-maiz-500);
+  outline-offset: 3px;
+}
+
+/* ---------- Franja de barro cocido: el zigzag de la olla ---------- */
+.g2-zigzag {
+  height: 18px;
+  background-color: var(--color-terracota-900);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 13 9 5l9 8 9-8 9 8' fill='none' stroke='%23f2c14e' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* ---------- Carta del menú: líneas punteadas entre tiempo y plato ---------- */
+.g2-carta-linea {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted rgb(255 250 242 / 0.35);
+  transform: translateY(-0.35em);
+}
+
+/* ---------- Galería del plato: cambio de foto en fundido ---------- */
+.g2-foto {
+  animation: g2-foto 320ms var(--g2-salida) both;
+}
+
+@keyframes g2-foto {
+  from { opacity: 0; filter: blur(4px); }
+}
+
+/* ---------- Retroalimentación ---------- */
+/* Pulso perceptible: sube hasta el pico (no nace en él), mantiene el terracota y vuelve suave. */
+.g2-tic {
+  display: inline-block;
+  animation: g2-tic 260ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@keyframes g2-tic {
+  0% { transform: scale(1); color: var(--color-terracota-600); }
+  30% { transform: scale(1.18); color: var(--color-terracota-600); }
+  45% { color: var(--color-terracota-600); }
+  100% { transform: scale(1); }
+}
+
+.g2-agregado {
+  animation: g2-agregado 360ms var(--g2-salida);
+}
+
+@keyframes g2-agregado {
+  from { background-color: var(--color-maiz-500); }
+}
+
+.g2-aviso {
+  animation: g2-aviso 240ms var(--g2-salida) both;
+}
+
+@keyframes g2-aviso {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+/* "Abierto ahora": el punto respira tres veces y se queda quieto. */
+.g2-latido {
+  position: relative;
+}
+.g2-latido::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: g2-latido 1600ms ease-out 3;
+  opacity: 0;
+}
+
+@keyframes g2-latido {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f3e8d6"/>
+  <g transform="translate(200,210)">
+    <path d="M-60 -90 L-20 -110 L0 -95 L20 -110 L60 -90 L80 -50 L50 -35 L50 110 L-50 110 L-50 -35 L-80 -50 Z" fill="#7a4f2c"/>
+    <path d="M-20 -110 Q0 -85 20 -110" fill="none" stroke="#2b1c14" stroke-width="6"/>
+    <g stroke="#a44b2c" stroke-width="6">
+      <line x1="-50" y1="0" x2="50" y2="0"/>
+      <line x1="-50" y1="40" x2="50" y2="40"/>
+    </g>
+  </g>
+</svg>
