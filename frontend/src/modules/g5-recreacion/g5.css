@@ -1,0 +1,173 @@
+/*
+  Diseño original de Experiencias Vivas Cusco, traído al portal sin tocar src/core.
+  - Las utilidades de Tailwind del módulo se generan aquí con los tokens originales
+    (@theme reference: no se publican en :root, así que no cambian al resto del portal).
+  - Los valores viven en .g5: dentro del módulo, bg-crema, font-sans, etc. toman los
+    colores y letras originales; fuera del módulo el portal queda igual.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400..700&display=swap");
+@import "tailwindcss/theme.css" theme(reference);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+@theme reference {
+  --color-hueso: #f8ece4; /* fondo de página: arcilla clara */
+  --color-hoja: #fffaf6; /* superficie elevada */
+  --color-crema: #f3ddd1; /* fichas y superficie hundida */
+  --color-carbon: #2e1810; /* texto principal: chocolate */
+  --color-tinta-2: #5f463c; /* texto secundario */
+  --color-tinta-3: #73594e; /* meta y leyendas */
+  --color-linea: rgb(46 24 16 / 0.12); /* filetes */
+  --color-linea-fuerte: rgb(46 24 16 / 0.22);
+  --color-maiz: #f2b32a;
+  --color-maiz-oscuro: #d99a12;
+  --color-muna: #1f7a4d;
+  --color-muna-oscuro: #17603c;
+  --color-noche: #123c2b; /* pie de página */
+  --color-acento: #c63a1b; /* rojo cochinilla */
+  --color-acento-oscuro: #a32d12;
+  --color-acento-suave: #f9d6c9;
+  --color-bosque: #1e5631;
+  --color-bosque-oscuro: #174426;
+  --color-bosque-suave: #e4ece3;
+  --color-rojo: #b3261e;
+  --color-rojo-oscuro: #8c1d18;
+  --color-aviso: #8a5a12;
+  --color-kraft: #dcc8a6;
+  --color-kraft-oscuro: #c4ab82;
+  --color-papel: #fffdf8;
+  --font-serif: "Anton", "Impact", sans-serif; /* display condensada */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --shadow-suave: 0 1px 2px rgb(31 27 22 / 0.05);
+  --shadow-elevada: 0 8px 24px rgb(31 27 22 / 0.08), 0 1px 2px rgb(31 27 22 / 0.06);
+  --shadow-papel: 0 1px 1px rgb(31 27 22 / 0.06), 0 14px 32px -14px rgb(31 27 22 / 0.28);
+  --shadow-perilla: 0 1px 2px rgb(31 27 22 / 0.14), 0 2px 6px rgb(31 27 22 / 0.1);
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.g5 {
+  --color-hueso: #f8ece4; /* fondo de página: arcilla clara */
+  --color-hoja: #fffaf6; /* superficie elevada */
+  --color-crema: #f3ddd1; /* fichas y superficie hundida */
+  --color-carbon: #2e1810; /* texto principal: chocolate */
+  --color-tinta-2: #5f463c; /* texto secundario */
+  --color-tinta-3: #73594e; /* meta y leyendas */
+  --color-linea: rgb(46 24 16 / 0.12); /* filetes */
+  --color-linea-fuerte: rgb(46 24 16 / 0.22);
+  --color-maiz: #f2b32a;
+  --color-maiz-oscuro: #d99a12;
+  --color-muna: #1f7a4d;
+  --color-muna-oscuro: #17603c;
+  --color-noche: #123c2b; /* pie de página */
+  --color-acento: #c63a1b; /* rojo cochinilla */
+  --color-acento-oscuro: #a32d12;
+  --color-acento-suave: #f9d6c9;
+  --color-bosque: #1e5631;
+  --color-bosque-oscuro: #174426;
+  --color-bosque-suave: #e4ece3;
+  --color-rojo: #b3261e;
+  --color-rojo-oscuro: #8c1d18;
+  --color-aviso: #8a5a12;
+  --color-kraft: #dcc8a6;
+  --color-kraft-oscuro: #c4ab82;
+  --color-papel: #fffdf8;
+  --font-serif: "Anton", "Impact", sans-serif; /* display condensada */
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --shadow-suave: 0 1px 2px rgb(31 27 22 / 0.05);
+  --shadow-elevada: 0 8px 24px rgb(31 27 22 / 0.08), 0 1px 2px rgb(31 27 22 / 0.06);
+  --shadow-papel: 0 1px 1px rgb(31 27 22 / 0.06), 0 14px 32px -14px rgb(31 27 22 / 0.28);
+  --shadow-perilla: 0 1px 2px rgb(31 27 22 / 0.14), 0 2px 6px rgb(31 27 22 / 0.1);
+  --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--color-hueso);
+  color: var(--color-carbon);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  caret-color: var(--color-acento);
+  overflow-x: clip;
+}
+
+.g5 h1,
+.g5 h2,
+.g5 .font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+.g5 h3 { text-wrap: balance; }
+.g5 p { text-wrap: pretty; }
+.g5 :focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; border-radius: 6px; }
+.g5 ::selection { background: var(--color-kraft); color: var(--color-carbon); }
+
+/* Lo que antes hacía whileTap de framer-motion. */
+.g5-tactil { transition: scale 160ms cubic-bezier(.34,1.3,.64,1); }
+.g5-tactil:active { scale: 0.97; }
+
+
+@utility seccion {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  scroll-margin-top: 5.5rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility sin-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Borde inferior dentado de papel arrancado (comanda). */
+@utility borde-dentado {
+  --diente: 12px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--diente) / 2) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+      var(--diente) calc(var(--diente) / 2) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--diente) / 2) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom /
+      var(--diente) calc(var(--diente) / 2) repeat-x;
+}
+
+/* Capa de hover: una foto enlazada se acerca 1.03 dentro de su marco. */
+@utility foto-enlace {
+  & img {
+    transition: scale 600ms var(--ease-salida);
+  }
+  @media (hover: hover) {
+    &:hover img {
+      scale: 1.03;
+    }
+  }
+}
+
+/* Subrayado que se dibuja al pasar el puntero. */
+@utility enlace-dibujado {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 300ms var(--ease-salida);
+  @media (hover: hover) {
+    &:hover {
+      background-size: 100% 1px;
+    }
+  }
+}
+
+/* Andenes dibujados en línea, un tono más oscuro que el bloque (como los trazos de ciudad). */
+@utility trazo-andenes {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M0 60h40v18h50v18h60v18h70v18h80v18h100'/%3E%3Cpath d='M0 92h30v18h60v18h70v18h80v18h80v18h80'/%3E%3Cpath d='M0 124h50v18h70v18h90v18h190'/%3E%3Cpath d='M260 40l30-26 22 14 30-24 58 36'/%3E%3Cpath d='M0 40l40-22 30 12 36-26 44 30'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: bottom;
+}
