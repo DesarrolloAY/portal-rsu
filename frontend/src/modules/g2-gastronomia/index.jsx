@@ -11,6 +11,7 @@ import Pedidos from './pages/admin/Pedidos'
 import PlatoForm from './pages/admin/PlatoForm'
 import Platos from './pages/admin/Platos'
 import Resumen from './pages/admin/Resumen'
+import './g2.css'
 
 /**
  * Módulo G2 · Gastronomía y Alimentos — "Sabores y Tradiciones del Cusco".
@@ -18,6 +19,7 @@ import Resumen from './pages/admin/Resumen'
  */
 export default function Modulo() {
   return (
+    <div className="g2">
     <Routes>
       <Route index element={<Catalogo />} />
       <Route path="plato/:id" element={<Plato />} />
@@ -34,5 +36,6 @@ export default function Modulo() {
       </Route>
       <Route path="*" element={<NoEncontrado />} />
     </Routes>
+    </div>
   )
 }

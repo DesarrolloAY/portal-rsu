@@ -38,7 +38,8 @@ export function Aviso({ tipo = 'error', children }) {
   if (!children) return null
   const estilo = tipo === 'ok' ? 'bg-green-50 text-green-900 ring-green-200' : 'bg-red-50 text-red-800 ring-red-200'
   return (
-    <p role={tipo === 'ok' ? 'status' : 'alert'} className={`rounded-2xl p-4 font-semibold ring-1 ${estilo}`}>
+    // La key hace que cada mensaje nuevo vuelva a entrar, aunque el aviso ya estuviera visible.
+    <p key={String(children)} role={tipo === 'ok' ? 'status' : 'alert'} className={`g2-aviso rounded-2xl p-4 font-semibold ring-1 ${estilo}`}>
       {children}
     </p>
   )
@@ -60,11 +61,11 @@ export function Campo({ etiqueta, ayuda, error, children }) {
 }
 
 export const claseInput =
-  'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base focus:border-maiz-500 focus:outline-none'
+  'w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-tinta placeholder:text-stone-500 transition-[border-color,box-shadow] duration-150 focus:border-maiz-500 focus:outline-none focus:ring-4 focus:ring-maiz-300/60'
 export const claseBoton =
-  'rounded-xl bg-terracota-700 px-5 py-2.5 font-extrabold text-white hover:bg-terracota-900 disabled:opacity-50'
+  'rounded-xl bg-terracota-700 px-5 py-2.5 font-extrabold text-white transition-colors duration-150 hover:bg-terracota-900 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50'
 export const claseBotonSec =
-  'rounded-xl bg-white px-4 py-2 font-bold text-terracota-700 ring-1 ring-terracota-700/30 hover:bg-terracota-50 disabled:opacity-50'
+  'rounded-xl bg-white px-4 py-2 font-bold text-terracota-700 ring-1 ring-terracota-700/30 transition-colors duration-150 hover:bg-terracota-50 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50'
 
 /** Hook para llamadas que dependen de parámetros, con recarga manual. */
 export function useCarga(fn, deps) {

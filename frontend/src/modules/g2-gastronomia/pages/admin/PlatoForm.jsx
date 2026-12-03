@@ -234,7 +234,7 @@ export default function PlatoForm() {
                     onClick={() => setIngSel((s) => (activo ? s.filter((x) => x !== i.id_ingrediente) : [...s, i.id_ingrediente]))}
                     className={`rounded-full px-3 py-1 text-sm font-semibold ring-1 ${activo ? 'bg-terracota-700 text-white ring-terracota-700' : 'bg-white ring-stone-300'}`}
                   >
-                    {i.nombre}{i.es_alergeno ? ' ⚠' : ''}
+                    {i.nombre}{i.es_alergeno ? ' · alérgeno' : ''}
                   </button>
                 )
               })}

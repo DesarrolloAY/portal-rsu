@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import OllaVapor from '../components/OllaVapor'
 import { Link, useParams } from 'react-router'
 import { useCart } from '../../../core/cart/CartContext'
 import { formatoSoles } from '../../../core/config/modulos'
@@ -13,6 +14,21 @@ export default function Plato() {
   const [foto, setFoto] = useState(0)
   const [cantidad, setCantidad] = useState(1)
   const [observacion, setObservacion] = useState('')
+  const [agregado, setAgregado] = useState(0) // contador: cada clic reinicia la confirmación
+
+  useEffect(() => {
+    if (!agregado) return
+    const t = setTimeout(() => setAgregado(0), 2200)
+    return () => clearTimeout(t)
+  }, [agregado])
+
+  // Al pasar a otro plato ("Más de..."), vuelve a la primera foto y cantidad 1.
+  useEffect(() => {
+    setFoto(0)
+    setCantidad(1)
+    setObservacion('')
+    setAgregado(0)
+  }, [id])
 
   if (cargando) return <Cargando />
   if (error) {
@@ -28,7 +44,8 @@ export default function Plato() {
   const obs = observacion.trim()
   const fotoActual = imagenes[foto] || imagenes[0]
 
-  const alAgregar = () =>
+  const alAgregar = () => {
+    setAgregado((n) => n + 1)
     agregar(
       {
         tipo: resumen.tipo_item,
@@ -43,9 +60,10 @@ export default function Plato() {
       },
       cantidad,
     )
+  }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
+    <div className="g2-pagina mx-auto max-w-6xl px-4 py-8">
       <nav aria-label="Ruta" className="mb-4 text-sm text-stone-600">
         <Link to="/" className="underline">Inicio</Link> / <Link to="/gastronomia" className="underline">Gastronomía</Link> / {item.nombre}
       </nav>
@@ -54,9 +72,11 @@ export default function Plato() {
         <div>
           <div className="aspect-[4/3] overflow-hidden rounded-3xl bg-maiz-300/40">
             {fotoActual ? (
-              <img src={fotoActual.url_imagen} alt={fotoActual.texto_alternativo} className="h-full w-full object-cover" />
+              <img key={fotoActual.url_imagen} src={fotoActual.url_imagen} alt={fotoActual.texto_alternativo} className="g2-foto h-full w-full object-cover" />
             ) : (
-              <span className="grid h-full place-items-center text-7xl" aria-hidden>🍲</span>
+              <span className="grid h-full place-items-center text-terracota-600">
+                <OllaVapor className="h-40 w-40" />
+              </span>
             )}
           </div>
           {imagenes.length > 1 && (
@@ -68,7 +88,7 @@ export default function Plato() {
                   onClick={() => setFoto(i)}
                   aria-label={`Ver foto ${i + 1}`}
                   aria-pressed={i === foto}
-                  className={`h-16 w-20 overflow-hidden rounded-xl ring-2 ${i === foto ? 'ring-terracota-700' : 'ring-transparent'}`}
+                  className={`h-16 w-20 overflow-hidden rounded-xl ring-2 transition-[box-shadow,opacity] duration-200 ${i === foto ? 'ring-terracota-700' : 'opacity-75 ring-transparent hover:opacity-100'}`}
                 >
                   <img src={img.url_imagen} alt="" className="h-full w-full object-cover" />
                 </button>
@@ -78,13 +98,19 @@ export default function Plato() {
         </div>
 
         <div>
-          {item.categoria && <p className="font-bold uppercase tracking-wide text-terracota-600">{item.categoria.nombre}</p>}
-          <h1 className="font-display text-4xl font-extrabold">{item.nombre}</h1>
+          <h1 className="font-display text-4xl font-extrabold text-balance">{item.nombre}</h1>
           <p className="mt-3 text-3xl font-extrabold text-terracota-700">
             {formatoSoles(item.precio)} {item.porcion && <span className="text-lg font-semibold text-stone-500">· {item.porcion}</span>}
           </p>
 
           <ul className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
+            {item.categoria && (
+              <li>
+                <Link to={`/gastronomia?categoria=${item.categoria.slug}`} className="inline-block rounded-full bg-terracota-50 px-3 py-1 text-terracota-700 ring-1 ring-terracota-100 transition-colors hover:bg-terracota-100">
+                  {item.categoria.nombre}
+                </Link>
+              </li>
+            )}
             <li className={`rounded-full px-3 py-1 ${item.disponible_hoy ? 'bg-green-100 text-green-900' : 'bg-amber-100 text-amber-900'}`}>
               {item.disponible_hoy ? 'Disponible hoy' : 'Solo por encargo'}
             </li>
@@ -121,13 +147,24 @@ export default function Plato() {
             </label>
             <div className="flex items-center gap-3">
               <span className="font-bold">Cantidad</span>
-              <button type="button" className="h-11 w-11 rounded-xl bg-stone-100 text-2xl font-bold" onClick={() => setCantidad((c) => Math.max(1, c - 1))} aria-label="Quitar uno">−</button>
-              <span className="w-8 text-center text-xl font-extrabold" aria-live="polite">{cantidad}</span>
-              <button type="button" className="h-11 w-11 rounded-xl bg-stone-100 text-2xl font-bold" onClick={() => setCantidad((c) => Math.min(99, c + 1))} aria-label="Agregar uno">+</button>
+              <button type="button" disabled={cantidad <= 1} className="h-11 w-11 rounded-xl bg-stone-100 text-2xl font-bold transition-[color,background-color,opacity] duration-150 hover:bg-stone-200 active:translate-y-px disabled:opacity-40" onClick={() => setCantidad((c) => Math.max(1, c - 1))} aria-label="Quitar uno">−</button>
+              <span className="w-8 text-center text-xl font-extrabold tabular-nums" aria-live="polite">
+                <span key={cantidad} className="g2-tic">{cantidad}</span>
+              </span>
+              <button type="button" disabled={cantidad >= 99} className="h-11 w-11 rounded-xl bg-stone-100 text-2xl font-bold transition-[color,background-color,opacity] duration-150 hover:bg-stone-200 active:translate-y-px disabled:opacity-40" onClick={() => setCantidad((c) => Math.min(99, c + 1))} aria-label="Agregar uno">+</button>
             </div>
-            <button type="button" onClick={alAgregar} className="w-full rounded-xl bg-maiz-400 py-3 text-lg font-extrabold text-terracota-900 hover:bg-maiz-500">
-              Agregar al carrito · {formatoSoles(item.precio * cantidad)}
+            <button
+              type="button"
+              onClick={alAgregar}
+              className={`w-full rounded-xl py-3 text-lg font-extrabold transition-colors duration-200 active:translate-y-px ${
+                agregado ? 'bg-green-700 text-white' : 'bg-maiz-400 text-terracota-900 hover:bg-maiz-500'
+              }`}
+            >
+              <span key={agregado} className={agregado ? 'g2-tic' : undefined}>
+                {agregado ? 'Agregado al carrito · agregar otro' : `Agregar al carrito · ${formatoSoles(item.precio * cantidad)}`}
+              </span>
             </button>
+            <p className="sr-only" role="status">{agregado ? `${item.nombre} agregado al carrito.` : ''}</p>
             <p className="text-sm text-stone-500">El pedido se envía por WhatsApp; el pago y la entrega se coordinan con la cocinera.</p>
           </div>
 

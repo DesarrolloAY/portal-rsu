@@ -23,7 +23,7 @@ export default function Cocinera() {
   const abierto = abiertoAhora(horarios)
 
   return (
-    <div>
+    <div className="g2-pagina">
       <section className="bg-terracota-900 text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 md:flex-row md:items-center">
           {e.foto_perfil ? (
@@ -37,10 +37,11 @@ export default function Cocinera() {
             <nav aria-label="Ruta" className="mb-2 text-sm text-white/80">
               <Link to="/gastronomia" className="underline">Gastronomía</Link> / {e.nombre_emprendimiento}
             </nav>
-            <h1 className="font-display text-4xl font-extrabold">{e.nombre_emprendimiento}</h1>
+            <h1 className="font-display text-4xl font-extrabold text-balance">{e.nombre_emprendimiento}</h1>
             <p className="text-xl text-white/90">{e.nombre_publico}</p>
             {horarios.length > 0 && (
-              <p className={`mt-3 inline-block rounded-full px-4 py-1 font-extrabold ${abierto ? 'bg-green-500 text-white' : 'bg-white/20'}`}>
+              <p className={`mt-3 inline-flex items-center gap-2 rounded-full px-4 py-1 font-extrabold ${abierto ? 'bg-green-800 text-white' : 'bg-white/15 text-white/90'}`}>
+                <span className={`h-2.5 w-2.5 rounded-full ${abierto ? 'g2-latido bg-green-300 text-green-300' : 'bg-white/50'}`} aria-hidden />
                 {abierto ? 'Abierto ahora' : 'Cerrado ahora'}
               </p>
             )}

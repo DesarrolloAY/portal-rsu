@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, Outlet, useLocation } from 'react-router'
 import { useAuth } from '../../../../core/auth/AuthContext'
 import { Cargando, claseBoton } from '../../components/ui'
 
@@ -19,6 +19,7 @@ const SECCIONES = [
 /** /gastronomia/admin — marco del panel. El backend vuelve a verificar el permiso en cada llamada. */
 export default function AdminLayout() {
   const { user, cargando, abrirLogin } = useAuth()
+  const { pathname } = useLocation()
 
   if (cargando) return <Cargando texto="Verificando tu sesión..." />
 
@@ -46,11 +47,10 @@ export default function AdminLayout() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-bold uppercase tracking-wide text-terracota-600">G2 · Panel</p>
-          <h1 className="font-display text-3xl font-extrabold">Sabores y Tradiciones del Cusco</h1>
-        </div>
-        <NavLink to="/gastronomia" className="font-bold text-terracota-700 underline">Ver vitrina pública →</NavLink>
+        <h1 className="font-display text-3xl font-extrabold text-balance">Panel de Sabores y Tradiciones del Cusco</h1>
+        <NavLink to="/gastronomia" className="font-bold text-terracota-700 underline decoration-2 underline-offset-4 transition-colors hover:text-terracota-900">
+          Ver vitrina pública →
+        </NavLink>
       </header>
       <nav aria-label="Secciones del panel" className="mb-8 flex flex-wrap gap-2 border-b border-stone-200 pb-3">
         {SECCIONES.map(([ruta, nombre, fin]) => (
@@ -59,14 +59,17 @@ export default function AdminLayout() {
             to={ruta ? `/gastronomia/admin/${ruta}` : '/gastronomia/admin'}
             end={fin}
             className={({ isActive }) =>
-              `rounded-xl px-4 py-2 font-bold ${isActive ? 'bg-terracota-700 text-white' : 'bg-white ring-1 ring-stone-200 hover:bg-terracota-50'}`
+              `rounded-xl px-4 py-2 font-bold transition-colors duration-150 active:translate-y-px ${isActive ? 'bg-terracota-700 text-white' : 'bg-white ring-1 ring-stone-200 hover:bg-terracota-50'}`
             }
           >
             {nombre}
           </NavLink>
         ))}
       </nav>
-      <Outlet />
+      {/* Cada sección entra con un fundido breve; el encabezado y las pestañas no se mueven. */}
+      <div key={pathname} className="g2-pagina">
+        <Outlet />
+      </div>
     </div>
   )
 }
