@@ -1,0 +1,48 @@
+/* Estilos propios del módulo G5 · Experiencias Vivas Cusco. Todo va bajo .g5 para no tocar al resto. */
+.g5 {
+  --g5-bosque: #2e7d6b;
+  --g5-bosque-oscuro: #1f5a4c;
+  --g5-bosque-suave: #e3f0ec;
+  --g5-linea: #e7dccb;
+  --g5-tinta-2: #5d5049;
+  --g5-rojo: #b3261e;
+}
+.g5 .g5-acento { color: var(--g5-bosque); }
+.g5 .g5-tinta-2 { color: var(--g5-tinta-2); }
+.g5 .g5-tarjeta { background: #fff; border: 1px solid var(--g5-linea); border-radius: 1.25rem; }
+.g5 .g5-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: 999px;
+  background: var(--g5-bosque); color: #fff; font-weight: 700; cursor: pointer;
+  transition: background-color .15s ease, transform .1s ease;
+}
+.g5 .g5-boton:hover { background: var(--g5-bosque-oscuro); }
+.g5 .g5-boton:active { transform: scale(.98); }
+.g5 .g5-boton:disabled { opacity: .55; cursor: not-allowed; }
+.g5 .g5-boton-sec {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .5rem 1.25rem; border-radius: 999px;
+  border: 2px solid var(--g5-linea); background: #fff; font-weight: 700; cursor: pointer;
+}
+.g5 .g5-boton-sec:hover { border-color: var(--g5-bosque); color: var(--g5-bosque-oscuro); }
+.g5 .g5-whatsapp { background: var(--color-whatsapp); }
+.g5 .g5-whatsapp:hover { background: #17733e; }
+.g5 .g5-peligro { background: var(--g5-rojo); }
+.g5 .g5-peligro:hover { background: #8c1d17; }
+.g5 .g5-campo {
+  width: 100%; min-height: 2.75rem; padding: .5rem .875rem; border-radius: .75rem;
+  border: 2px solid var(--g5-linea); background: #fff;
+}
+.g5 .g5-campo:focus { border-color: var(--g5-bosque); outline: none; }
+.g5 .g5-etiqueta { display: block; font-weight: 700; margin-bottom: .25rem; }
+.g5 .g5-error { color: var(--g5-rojo); font-weight: 600; }
+.g5 .g5-pildora {
+  min-height: 2.5rem; padding: .25rem 1rem; border-radius: 999px; font-weight: 700; cursor: pointer;
+  border: 2px solid var(--g5-linea); background: #fff;
+}
+.g5 .g5-pildora[aria-pressed='true'], .g5 .g5-pildora[aria-current='page'] {
+  background: var(--g5-bosque); border-color: var(--g5-bosque); color: #fff;
+}
+.g5 .g5-sello { display: inline-flex; align-items: center; gap: .375rem; font-weight: 700; color: var(--g5-bosque); }
+.g5 .g5-estado-si { color: var(--g5-bosque); font-weight: 700; }
+.g5 .g5-estado-no { color: var(--g5-tinta-2); font-weight: 700; }
