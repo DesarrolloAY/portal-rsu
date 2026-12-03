@@ -54,40 +54,38 @@
   from { opacity: 0; transform: translateY(8px); }
 }
 
-/* ---------- La llama llega caminando por el muro inca (una sola vez) ----------
- * Posición de descanso = estado por defecto (left 32%). La caminata parte fuera de la
- * pantalla por la izquierda. Patas y bamboleo repiten un número FIJO de pasos y paran. */
-.g2-llama {
-  left: 32%;
-  animation: g2-caminar 8.4s linear 400ms both;
-}
-
-@keyframes g2-caminar {
-  from { transform: translateX(-48vw); }
-  to { transform: translateX(0); }
-}
-
-.g2-llama-cuerpo {
-  animation: g2-bamboleo 600ms ease-in-out 400ms 14;
-}
-
-@keyframes g2-bamboleo {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+/* ---------- La llama del muro inca (franja pegada abajo, ver CaminoLlama.jsx) ----------
+ * La posición la fija el scroll (JS). Patas y bamboleo SOLO mientras hay scroll (.g2-caminando):
+ * cuando el visitante deja de mover la página, la llama queda quieta. */
+.g2-camino-llama {
+  left: 0;
+  transform: translateX(16px); /* sitio de descanso (y estado con "reducir movimiento") */
+  will-change: transform;
 }
 
 .g2-pata {
   transform-box: fill-box;
   transform-origin: 50% 0;
-  animation: g2-paso 600ms ease-in-out 400ms 14;
 }
-.g2-pata-b {
-  animation-delay: 100ms;
+
+.g2-caminando .g2-pata {
+  animation: g2-paso 480ms ease-in-out infinite;
+}
+.g2-caminando .g2-pata-b {
+  animation-delay: -240ms;
+}
+.g2-caminando svg {
+  animation: g2-bamboleo 480ms ease-in-out infinite;
 }
 
 @keyframes g2-paso {
-  0%, 100% { transform: rotate(13deg); }
-  50% { transform: rotate(-13deg); }
+  0%, 100% { transform: rotate(14deg); }
+  50% { transform: rotate(-14deg); }
+}
+
+@keyframes g2-bamboleo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
 }
 
 /* ---------- Grid: los nuevos platos llegan en cascada (máx. ~0,4 s en total) ---------- */

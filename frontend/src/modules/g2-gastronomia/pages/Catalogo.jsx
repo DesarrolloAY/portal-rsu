@@ -43,7 +43,7 @@ export default function Catalogo() {
       >
         {/* sol de maíz detrás de los Apus */}
         <div className="pointer-events-none absolute right-[14%] top-16 hidden h-40 w-40 rounded-full bg-maiz-400/80 blur-[1px] lg:block" aria-hidden />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-64 pt-10 md:pb-72">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-52 pt-10 md:pb-60">
           <nav aria-label="Ruta" className="mb-6 text-sm text-white/75">
             <Link to="/" className="underline-offset-4 hover:underline">Inicio</Link> / {modulo.nombre}
           </nav>
