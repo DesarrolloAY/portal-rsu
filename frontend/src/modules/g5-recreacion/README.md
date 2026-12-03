@@ -1,17 +1,41 @@
 # Front G5 · Experiencias Vivas Cusco (`/experiencias/*`)
 
-Carpeta propiedad del Grupo 5. No modifica `src/core` ni `App.jsx`, y no agrega dependencias:
-React + react-router + Tailwind del portal, con estilos propios bajo la clase `.g5` (`g5.css`).
+Carpeta propiedad del Grupo 5. Es el diseño original de Experiencias Vivas (vistas, componentes y estilos)
+montado dentro del portal. No modifica `src/core`, `App.jsx` ni `package.json`.
 
-| Ruta | Archivo | Quién |
+| Ruta | Vista | Quién |
 |---|---|---|
-| `/experiencias` | `pages/Portada.jsx` | Público |
-| `/experiencias/:slug` | `pages/Emprendedor.jsx` + `components/FormSolicitud.jsx`, `FormConsulta.jsx` | Público (sin cuenta) |
-| `/experiencias/panel` | `pages/Panel.jsx` modo `panel` | Usuario con rol `emprendedor` vinculado al bloque 5 |
-| `/experiencias/admin` | `pages/Panel.jsx` modo `admin` | `superadmin` o `admin_g5` |
+| `/experiencias` | `views/portada` | Público |
+| `/experiencias/mama-berna`, `/experiencias/don-vidal` | `views/mama-berna` (reservas), `views/don-vidal` (pedidos) | Público, sin cuenta |
+| `/experiencias/panel` | `views/emprendedor/PanelEmprendedor.jsx` | Usuario `emprendedor` vinculado al bloque 5 |
+| `/experiencias/admin` | `views/admin/Admin.jsx` | `superadmin` o `admin_g5` |
 
-- **Sin login propio**: los paneles usan `useAuth()` del núcleo; si no hay sesión abren el ingreso del portal.
-- `lib.js`: llamadas a `/api/g5` con el cliente del núcleo, subida de fotos con `FormData` (el cliente del núcleo solo manda JSON),
-  formato, reglas de stock y mensajes de WhatsApp. `PERFIL` guarda por código (G5-E01, G5-E02) lo que la tabla
-  `emprendedores` no tiene: horario, dirección, puntos de entrega y si reciben reservas o pedidos.
-- Los paneles revisan `/novedades` cada 15 s y avisan cuando llega una solicitud o duda nueva.
+`index.jsx` arma las rutas, el proveedor de estado (`store/ExperienciasContext.jsx`) y el contenedor `.g5`.
+
+## Sin dependencias nuevas: `vendor/`
+
+El diseño original usaba framer-motion, lucide-react y sonner. Como `package.json` es del Grupo 7, aquí hay
+reemplazos pequeños con la misma forma de uso:
+
+- `vendor/motion.jsx`: `motion.*`, `useScroll`, `useTransform`, `useSpring`, `useReducedMotion`, `MotionConfig`
+  y `AnimatePresence`. Anima con la Web Animations API sobre `transform`, para no pisar las clases
+  `translate`/`scale` de Tailwind 4. No hace animaciones de salida ni `layout`.
+- `vendor/iconos.jsx`: los íconos usados, como SVG con el mismo trazo de Lucide.
+- `vendor/toast.jsx`: `toast.success/error/info` y `<Toaster />`.
+
+## Estilos
+
+`g5.css` importa los utilitarios de Tailwind con el tema original como referencia y declara los colores y
+fuentes (Anton + Instrument Sans) sobre la clase `.g5`, así no se mezclan con el resto del portal.
+El portal usa letra base de 18 px, por eso el diseño se ve un poco más grande que el original (16 px).
+
+## Datos: `lib/api.js`
+
+- Usa la sesión del portal (token `rsu_token`); no hay login propio. El ingreso abre el login del núcleo (`useAuth`).
+- Las vistas trabajan con la forma de datos de la primera versión (`id`, `usuario_id`, `catalogo_id`…).
+  `api.js` la traduce a las tablas `tur_` (`id_catalogo`, `id_emprendedor`…). G5-E01 es el perfil 1 (Mama Berna)
+  y G5-E02 el perfil 2 (Don Vidal).
+- `data/` guarda lo que la tabla `emprendedores` no tiene (historia, horario, puntos de entrega, fotos) y sirve
+  de respaldo si la API no responde.
+- Los paneles revisan `/novedades` cada pocos segundos y avisan cuando llega una solicitud o duda nueva.
+- Crear o desactivar cuentas de emprendedor es del Grupo 7, por eso el admin no tiene esa pestaña.
