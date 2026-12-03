@@ -1195,10 +1195,10 @@ INSERT IGNORE INTO emprendedores (id_bloque, codigo, nombre_publico, nombre_empr
   (2,'G2-E08','Por confirmar G2-E08','Emprendimiento G2-E08','g2-e08','borrador'),
   (2,'G2-E09','Por confirmar G2-E09','Emprendimiento G2-E09','g2-e09','borrador'),
   (2,'G2-E10','Por confirmar G2-E10','Emprendimiento G2-E10','g2-e10','borrador'),
-  (3,'G3-E01','Por confirmar G3-E01','Emprendimiento G3-E01','g3-e01','borrador'),
-  (3,'G3-E02','Por confirmar G3-E02','Emprendimiento G3-E02','g3-e02','borrador'),
-  (3,'G3-E03','Por confirmar G3-E03','Emprendimiento G3-E03','g3-e03','borrador'),
-  (3,'G3-E04','Por confirmar G3-E04','Emprendimiento G3-E04','g3-e04','borrador'),
+  (3,'G3-E01','Alejandrina Solís Aucapuri','CIAM San Sebastián, Todo por Cachimayo','g3-e01','borrador'),
+  (3,'G3-E02','Hipólita Gutiérrez Condori','Emprendimiento G3-E02','g3-e02','borrador'),
+  (3,'G3-E03','Anastacia Quille Corahua','Emprendimiento G3-E03','g3-e03','borrador'),
+  (3,'G3-E04','Teodoro Sánchez Olivera','Emprendimiento G3-E04','g3-e04','borrador'),
   (4,'G4-E01','Por confirmar G4-E01','Emprendimiento G4-E01','g4-e01','borrador'),
   (4,'G4-E02','Por confirmar G4-E02','Emprendimiento G4-E02','g4-e02','borrador'),
   (4,'G4-E03','Por confirmar G4-E03','Emprendimiento G4-E03','g4-e03','borrador'),
@@ -1208,6 +1208,26 @@ INSERT IGNORE INTO emprendedores (id_bloque, codigo, nombre_publico, nombre_empr
   (5,'G5-E01','Por confirmar G5-E01','Emprendimiento G5-E01','g5-e01','borrador'),
   (5,'G5-E02','Por confirmar G5-E02','Emprendimiento G5-E02','g5-e02','borrador'),
   (6,'G6-E01','Por confirmar G6-E01','Emprendimiento G6-E01','g6-e01','borrador');
+
+-- Datos G3 identificados en la ficha oficial. Se actualizan de forma idempotente:
+-- los nombres públicos son datos confirmados y los nombres comerciales aún por confirmar
+-- conservan el marcador visible hasta recibir autorización y datos oficiales.
+UPDATE emprendedores
+SET nombre_publico = 'Alejandrina Solís Aucapuri',
+    nombre_emprendimiento = 'CIAM San Sebastián, Todo por Cachimayo'
+WHERE id_bloque = 3 AND codigo = 'G3-E01';
+
+UPDATE emprendedores
+SET nombre_publico = 'Hipólita Gutiérrez Condori'
+WHERE id_bloque = 3 AND codigo = 'G3-E02';
+
+UPDATE emprendedores
+SET nombre_publico = 'Anastacia Quille Corahua'
+WHERE id_bloque = 3 AND codigo = 'G3-E03';
+
+UPDATE emprendedores
+SET nombre_publico = 'Teodoro Sánchez Olivera'
+WHERE id_bloque = 3 AND codigo = 'G3-E04';
 
 -- F.6 Preguntas frecuentes iniciales (NULL = generales)
 INSERT IGNORE INTO preguntas_frecuentes (id_bloque, pregunta, respuesta, orden) VALUES
