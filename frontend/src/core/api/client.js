@@ -14,14 +14,15 @@ export async function api(ruta, { method = 'GET', body, signal } = {}) {
   const headers = { Accept: 'application/json' }
   const token = localStorage.getItem(TOKEN_KEY)
   if (token) headers.Authorization = `Bearer ${token}`
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const esFormData = typeof FormData !== 'undefined' && body instanceof FormData
+  if (body !== undefined && !esFormData) headers['Content-Type'] = 'application/json'
 
   let respuesta
   try {
     respuesta = await fetch(`${BASE}${ruta}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: body !== undefined ? (esFormData ? body : JSON.stringify(body)) : undefined,
       signal,
     })
   } catch (e) {
