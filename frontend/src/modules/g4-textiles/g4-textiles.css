@@ -1,0 +1,238 @@
+/* Identidad propia del Grupo 4 (Textiles y Cuero) — "Tejiendo Oportunidades".
+   Solo se aplica dentro de .g4t (nuestras páginas). No toca los tokens
+   globales del portal (--color-terracota-*, --font-sans) que son del núcleo. */
+
+@import url('https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600;700&family=Playwrite+DE+Grund:wght@100..400&display=swap');
+
+.g4t {
+  --g4-900: #2b1c14;
+  --g4-800: #3f2a1c;
+  --g4-700: #5a3b24;
+  --g4-600: #7a4f2c;
+  --g4-500: #9c6b3e;
+  --g4-400: #c08f57;
+  --g4-arena-200: #e9d9bf;
+  --g4-arena-100: #f3e8d6;
+  --g4-crema: #faf4e8;
+  --g4-oxido: #a44b2c;
+  --g4-radio: 22px;
+  --g4-sombra: 0 10px 30px -10px rgba(43, 28, 20, 0.25);
+  --g4-sombra-fuerte: 0 22px 45px -18px rgba(43, 28, 20, 0.4);
+
+  font-family: 'Playwrite DE Grund', cursive;
+  color: var(--g4-900);
+  background-color: var(--g4-crema);
+  position: relative;
+}
+
+.g4t h1, .g4t h2, .g4t h3, .g4t .g4t-titulo {
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 600;
+  color: var(--g4-900);
+}
+
+/* Fondo con motivo andino propio, sutil. */
+.g4t-fondo {
+  position: relative;
+}
+.g4t-fondo::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('/g4/back.png') center/380px repeat;
+  opacity: 0.08;
+  filter: sepia(1) saturate(2.2) brightness(0.65) hue-rotate(-8deg);
+  pointer-events: none;
+  z-index: 0;
+}
+.g4t-fondo > * { position: relative; z-index: 1; }
+
+.g4t-card {
+  background: #fff;
+  border-radius: var(--g4-radio);
+  box-shadow: var(--g4-sombra);
+  border: 1px solid var(--g4-arena-200);
+}
+
+.g4t-boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.6rem;
+  border-radius: 40px;
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 700;
+  background: var(--g4-oxido);
+  color: #fff;
+  box-shadow: 0 5px 0 var(--g4-800), 0 7px 14px rgba(43,28,20,0.3);
+  position: relative; top: 0;
+  transition: top 0.15s, box-shadow 0.15s, background 0.25s;
+  border: none;
+  cursor: pointer;
+}
+.g4t-boton:hover { top: 2px; box-shadow: 0 3px 0 var(--g4-800), 0 5px 10px rgba(43,28,20,0.35); }
+.g4t-boton:disabled { opacity: 0.45; cursor: not-allowed; top: 0; box-shadow: none; }
+
+.g4t-boton-secundario {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1.4rem;
+  border-radius: 40px;
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 700;
+  background: transparent;
+  color: var(--g4-800);
+  border: 1.5px solid var(--g4-600);
+  transition: background 0.25s, color 0.25s;
+}
+.g4t-boton-secundario:hover { background: var(--g4-800); color: #fff; }
+
+.g4t-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.g4t-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--g4-arena-200);
+  background: var(--g4-crema);
+  padding: 0.65rem 0.9rem;
+  font-family: 'Playwrite DE Grund', cursive;
+}
+.g4t-input:focus { outline: 2px solid var(--g4-500); outline-offset: 1px; }
+
+.g4t-label {
+  display: block;
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--g4-800);
+  margin-bottom: 0.3rem;
+}
+
+.g4t-tabla th {
+  background: var(--g4-800);
+  color: var(--g4-crema);
+  font-family: 'Funnel Display', sans-serif;
+}
+.g4t-tabla td, .g4t-tabla th { padding: 0.75rem 1rem; }
+.g4t-tabla tr:hover td { background: rgba(122,79,44,0.06); }
+
+/* ---------------------------------------------------------------------
+   .g4t-modulo envuelve <ModuloCatalogo> (componente del Core) SOLO en
+   nuestras rutas. No editamos ModuloCatalogo.jsx: lo reskinamos por CSS,
+   igual que cualquiera themariza un componente de terceros sin forkearlo.
+   El navbar/footer globales quedan intactos: son de otros grupos.
+   --------------------------------------------------------------------- */
+.g4t-modulo {
+  background: var(--g4-crema);
+  position: relative;
+}
+.g4t-modulo::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('/g4/back.png') center/420px repeat;
+  opacity: 0.09;
+  filter: sepia(1) saturate(2.2) brightness(0.65) hue-rotate(-8deg);
+  pointer-events: none;
+}
+.g4t-modulo > div { position: relative; z-index: 1; }
+
+/* El <section className="text-white" style={...}> del Core: mismo marrón que el resto. */
+.g4t-modulo section.text-white {
+  background: linear-gradient(145deg, var(--g4-700) 0%, var(--g4-900) 70%) !important;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 var(--g4-radio) var(--g4-radio);
+}
+.g4t-modulo section.text-white::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url('/g4/back2.png') center/260px repeat;
+  opacity: 0.18;
+  filter: sepia(1) saturate(2) brightness(1.4);
+  mix-blend-mode: overlay;
+}
+.g4t-modulo section.text-white * {
+  font-family: 'Funnel Display', sans-serif !important;
+  color: var(--g4-arena-100) !important;
+  position: relative;
+}
+.g4t-modulo section.text-white nav,
+.g4t-modulo section.text-white nav a {
+  font-family: inherit !important;
+}
+.g4t-modulo section.text-white p {
+  font-family: 'Playwrite DE Grund', cursive !important;
+  color: #fff !important;
+}
+.g4t-modulo section.text-white a {
+  color: var(--g4-arena-100) !important;
+}
+
+/* Quita el emoji del Core (<p class="text-5xl" aria-hidden>{modulo.emoji}</p>) y lo
+   reemplaza por nuestro logo propio en SVG. */
+.g4t-modulo section.text-white p.text-5xl {
+  font-size: 0 !important;
+  display: block;
+  width: 48px; height: 48px;
+  background: url('/g4/icono.svg') center/contain no-repeat;
+  border-radius: 10px;
+}
+
+/* Título "Catálogo" que pinta ModuloCatalogo justo antes de la grilla. */
+.g4t-modulo h2 {
+  font-family: 'Funnel Display', sans-serif;
+  color: var(--g4-900);
+}
+
+/* Tira de categorías propia (como la del sitio original). */
+.g4t-categorias {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  margin-bottom: 8px;
+}
+.g4t-categoria {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--g4-500);
+  font-family: 'Funnel Display', sans-serif;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--g4-800);
+  background: #fff;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, transform 0.2s;
+}
+.g4t-categoria:hover { background: var(--g4-800); color: #fff; transform: translateY(-2px); }
+.g4t-categoria img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+
+.g4t-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+.g4t-tile {
+  border-radius: var(--g4-radio);
+  overflow: hidden;
+  box-shadow: var(--g4-sombra);
+  background: #fff;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.g4t-tile:hover { transform: translateY(-4px); box-shadow: var(--g4-sombra-fuerte); }
+.g4t-tile img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.g4t-tile-cuerpo { padding: 14px 16px 16px; }
+.g4t-tile-cuerpo h3 { font-size: 1rem; margin: 0 0 2px; }
+.g4t-tile-cuerpo p { margin: 0; font-size: 0.82rem; color: var(--g4-600); }
