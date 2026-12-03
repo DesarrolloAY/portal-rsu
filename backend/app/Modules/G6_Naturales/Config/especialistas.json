@@ -1,0 +1,30 @@
+[
+  {
+    "id": "hierbas",
+    "nombre": "Especialista en hierbas e infusiones",
+    "descripcion": "Cómo preparar, conservar y usar las hierbas, mates e infusiones.",
+    "palabras": ["hierba", "infusion", "mate", "te", "manzanilla", "muna", "preparar", "preparacion", "hojas", "conservar"],
+    "whatsapp": "900000001"
+  },
+  {
+    "id": "apicultura",
+    "nombre": "Especialista en miel y productos de colmena",
+    "descripcion": "Miel, polen y propóleo: origen, presentaciones y cuidados.",
+    "palabras": ["miel", "polen", "propoleo", "abeja", "colmena"],
+    "whatsapp": "900000002"
+  },
+  {
+    "id": "uso-responsable",
+    "nombre": "Orientación de uso responsable (equipo RSU)",
+    "descripcion": "Advertencias, ingredientes y precauciones. No reemplaza a su médico.",
+    "palabras": ["dosis", "contraindicacion", "alergia", "embarazo", "diabetes", "presion", "medicamento", "ingrediente", "riesgo", "niños"],
+    "whatsapp": "900000003"
+  },
+  {
+    "id": "pedidos",
+    "nombre": "Atención de pedidos y entregas",
+    "descripcion": "Estado de su pedido, pagos acordados y coordinación de entrega.",
+    "palabras": ["pedido", "entrega", "pago", "envio", "recoger", "demora", "cancelar"],
+    "whatsapp": "900000004"
+  }
+]
