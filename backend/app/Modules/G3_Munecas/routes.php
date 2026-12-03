@@ -7,14 +7,18 @@
 */
 
 use App\Modules\G3_Munecas\Http\Controllers\JugueteController;
+use App\Modules\G3_Munecas\Http\Controllers\ConfiguracionController;
 use Illuminate\Support\Facades\Route;
 
 // Públicas (navegación sin login)
 Route::get('catalogo', [JugueteController::class, 'index'])->name('catalogo.index');
 Route::get('catalogo/{id}', [JugueteController::class, 'show'])->whereNumber('id')->name('catalogo.show');
+Route::get('configuracion', [ConfiguracionController::class, 'show'])->name('configuracion.show');
 
 // Panel del bloque 3
 Route::middleware(['auth:sanctum', 'module.access:3'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('items', [JugueteController::class, 'adminIndex'])->name('items.index');
+    Route::get('faqs', [ConfiguracionController::class, 'faqs'])->name('faqs.index');
+    Route::put('configuracion', [ConfiguracionController::class, 'update'])->name('configuracion.update');
     // Route::post('items', [JugueteController::class, 'store'])->name('items.store');
 });
