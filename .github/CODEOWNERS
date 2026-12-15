@@ -1,0 +1,34 @@
+# Matriz de propiedad de archivos del Portal RSU.
+# Reemplaza los nombres de equipo por los equipos reales de la organización en GitHub
+# (Settings → Teams). Con "Require review from Code Owners" activado, un PR que toque
+# estas rutas necesita la aprobación del equipo dueño.
+
+# Por defecto, todo lo que no tenga dueño explícito es del Grupo 7 (núcleo).
+*                                        @rsu-uac/grupo-7
+
+# ---------- Núcleo: solo lectura para G1–G6 (cambios por Issue al Grupo 7) ----------
+/database/                               @rsu-uac/grupo-7
+/backend/routes/                         @rsu-uac/grupo-7
+/backend/bootstrap/                      @rsu-uac/grupo-7
+/backend/config/                         @rsu-uac/grupo-7
+/backend/app/Models/                     @rsu-uac/grupo-7
+/backend/app/Modules/Core/               @rsu-uac/grupo-7
+/frontend/src/core/                      @rsu-uac/grupo-7
+/frontend/src/App.jsx                    @rsu-uac/grupo-7
+/frontend/src/main.jsx                   @rsu-uac/grupo-7
+/frontend/package.json                   @rsu-uac/grupo-7
+/.github/                                @rsu-uac/grupo-7
+
+# ---------- Módulos: cada grupo es dueño de su carpeta ----------
+/backend/app/Modules/G1_Artesanias/      @rsu-uac/grupo-1 @rsu-uac/grupo-7
+/backend/app/Modules/G2_Gastronomia/     @rsu-uac/grupo-2 @rsu-uac/grupo-7
+/backend/app/Modules/G3_Munecas/         @rsu-uac/grupo-3 @rsu-uac/grupo-7
+/backend/app/Modules/G4_Textiles/        @rsu-uac/grupo-4 @rsu-uac/grupo-7
+/backend/app/Modules/G5_Recreacion/      @rsu-uac/grupo-5 @rsu-uac/grupo-7
+/backend/app/Modules/G6_Naturales/       @rsu-uac/grupo-6 @rsu-uac/grupo-7
+/frontend/src/modules/g1-artesanias/     @rsu-uac/grupo-1 @rsu-uac/grupo-7
+/frontend/src/modules/g2-gastronomia/    @rsu-uac/grupo-2 @rsu-uac/grupo-7
+/frontend/src/modules/g3-munecas/        @rsu-uac/grupo-3 @rsu-uac/grupo-7
+/frontend/src/modules/g4-textiles/       @rsu-uac/grupo-4 @rsu-uac/grupo-7
+/frontend/src/modules/g5-recreacion/     @rsu-uac/grupo-5 @rsu-uac/grupo-7
+/frontend/src/modules/g6-naturales/      @rsu-uac/grupo-6 @rsu-uac/grupo-7
