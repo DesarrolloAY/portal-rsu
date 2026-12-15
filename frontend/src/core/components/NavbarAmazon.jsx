@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate, useSearchParams } from 'react-router'
 import { ETIQUETA_ROL, useAuth } from '../auth/AuthContext'
 import { useCart } from '../cart/CartContext'
+import { esAdmin, esAdminModulo, inicioAdmin, modulosAdministrados, rutaPanel } from '../config/admin'
 import { MODULOS } from '../config/modulos'
 
 /** Barra superior global: logo, buscador, cuenta con rol activo y carrito con contador en vivo. */
@@ -27,6 +28,9 @@ export default function NavbarAmazon() {
   }
 
   const primerNombre = user?.name?.split(' ')[0]
+  const soloSuModulo = esAdminModulo(user)
+  const propios = modulosAdministrados(user)
+  const claseTab = ({ isActive }) => `block rounded-lg px-3 py-2 hover:bg-white/10 ${isActive ? 'bg-white/15 text-maiz-300' : ''}`
 
   return (
     <header className="sticky top-0 z-40 shadow-md">
@@ -40,6 +44,11 @@ export default function NavbarAmazon() {
             </span>
           </Link>
 
+          {soloSuModulo ? (
+            <p className="order-3 w-full font-display text-lg font-bold text-maiz-300 md:order-none md:flex-1">
+              Administración · {propios.map((m) => m.nombre).join(', ')}
+            </p>
+          ) : (
           <form onSubmit={buscar} role="search" className="order-3 flex w-full md:order-none md:flex-1">
             <label htmlFor="buscador" className="sr-only">Buscar en todo el portal</label>
             <input
@@ -53,8 +62,14 @@ export default function NavbarAmazon() {
               Buscar
             </button>
           </form>
+          )}
 
           <div className="ml-auto flex items-center gap-2 md:ml-0">
+            {user?.rol === 'superadmin' && (
+              <Link to="/admin" className="rounded-xl border-2 border-maiz-400 px-3 py-2 text-sm font-bold text-maiz-300 hover:bg-white/10">
+                <span aria-hidden>⚙️</span> Panel de administración
+              </Link>
+            )}
             <div className="relative" ref={menuRef}>
               <button
                 type="button"
@@ -83,13 +98,18 @@ export default function NavbarAmazon() {
                       <p className="mt-1 text-stone-600">Administra: {user.bloques.map((b) => b.codigo).join(', ')}</p>
                     )}
                   </div>
+                  {esAdmin(user) && (
+                    <Link role="menuitem" to={inicioAdmin(user)} onClick={() => setMenu(false)} className="block px-4 py-3 font-bold hover:bg-crema">
+                      Panel de administración
+                    </Link>
+                  )}
                   <Link role="menuitem" to="/mis-pedidos" onClick={() => setMenu(false)} className="block px-4 py-3 hover:bg-crema">
                     Mis pedidos
                   </Link>
                   <button
                     role="menuitem"
                     type="button"
-                    onClick={() => { setMenu(false); logout() }}
+                    onClick={async () => { setMenu(false); await logout(); navigate('/') }}
                     className="block w-full px-4 py-3 text-left text-terracota-700 hover:bg-crema"
                   >
                     Cerrar sesión
@@ -119,12 +139,30 @@ export default function NavbarAmazon() {
 
       <nav aria-label="Módulos del portal" className="bg-terracota-700 text-white">
         <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 py-1.5 text-sm font-semibold">
-          {MODULOS.map((m) => (
+          {soloSuModulo ? propios.map((m) => (
+            <Fragment key={m.slug}>
+              {rutaPanel(m) && (
+                <li className="shrink-0">
+                  <NavLink to={rutaPanel(m)} className={claseTab}>
+                    <span aria-hidden>⚙️</span> Panel de administración
+                  </NavLink>
+                </li>
+              )}
+              <li className="shrink-0">
+                <NavLink to={`/admin/whatsapp/${m.slug}`} className={claseTab}>
+                  <span aria-hidden>📱</span> WhatsApp de pedidos
+                </NavLink>
+              </li>
+              <li className="shrink-0">
+                <NavLink to={`/${m.slug}`} end className={claseTab}>
+                  <span aria-hidden>{m.emoji}</span> Ver mi tienda
+                </NavLink>
+              </li>
+              {!rutaPanel(m) && <li className="self-center px-3 text-maiz-300">Este módulo todavía no tiene panel</li>}
+            </Fragment>
+          )) : MODULOS.map((m) => (
             <li key={m.slug} className="shrink-0">
-              <NavLink
-                to={`/${m.slug}`}
-                className={({ isActive }) => `block rounded-lg px-3 py-2 hover:bg-white/10 ${isActive ? 'bg-white/15 text-maiz-300' : ''}`}
-              >
+              <NavLink to={`/${m.slug}`} className={claseTab}>
                 <span aria-hidden>{m.emoji}</span> {m.nombre}
               </NavLink>
             </li>

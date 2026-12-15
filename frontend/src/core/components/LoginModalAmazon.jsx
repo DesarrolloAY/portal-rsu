@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
+import { esAdmin, estaEnUnPanel, inicioAdmin } from '../config/admin'
 
 /**
  * Modal de "login bajo demanda". Se abre desde requireAuth() al enviar un pedido o comentar;
@@ -12,6 +14,8 @@ export default function LoginModalAmazon() {
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
   const dialogo = useRef(null)
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   useEffect(() => {
     const d = dialogo.current
@@ -32,8 +36,11 @@ export default function LoginModalAmazon() {
     setError('')
     setEnviando(true)
     try {
-      if (modo === 'ingresar') await login({ login: form.login, password: form.password })
-      else await registro(form)
+      if (modo === 'ingresar') {
+        const usuario = await login({ login: form.login, password: form.password })
+        // Un administrador entra directo a su panel.
+        if (esAdmin(usuario) && !estaEnUnPanel(pathname)) navigate(inicioAdmin(usuario))
+      } else await registro(form)
     } catch (err) {
       setError(err.message)
     } finally {

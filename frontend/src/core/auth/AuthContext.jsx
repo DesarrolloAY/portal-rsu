@@ -32,6 +32,7 @@ export function AuthProvider({ children }) {
     pendiente.current = null
     // Regresa al usuario a lo que estaba haciendo (enviar pedido, comentar...).
     if (accion) setTimeout(() => accion(datos.user), 0)
+    return datos.user
   }, [])
 
   const login = useCallback(

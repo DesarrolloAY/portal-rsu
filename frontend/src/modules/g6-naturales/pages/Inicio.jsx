@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import GrillaProductos from '../components/GrillaProductos'
 import { moduloPorSlug } from '../../../core/config/modulos'
-import { useAuth } from '../../../core/auth/AuthContext'
-import { puedeAdministrar } from '../components/PanelGuard'
 import { Boton, VERDE, VERDE_OSC, entrada } from '../components/Ui'
 import { g6 } from '../services/g6'
 
@@ -16,7 +14,6 @@ const PASOS = [
 ]
 
 export default function Inicio() {
-  const { user } = useAuth()
   const [sp, setSp] = useSearchParams()
   const q = sp.get('q') || ''
   const categoria = sp.get('categoria') || ''
@@ -72,11 +69,6 @@ export default function Inicio() {
       </section>
 
       <div className="mx-auto max-w-7xl px-4 py-10">
-        {puedeAdministrar(user) && (
-          <p className="mb-6 rounded-2xl bg-white p-4 text-lg ring-1 ring-stone-200">
-            Usted administra este módulo. <Link to="/productos-naturales/panel" className="font-extrabold underline" style={{ color: VERDE }}>Ir al panel de productos →</Link>
-          </p>
-        )}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div role="group" aria-label="Categorías" className="flex flex-wrap gap-3">
           {[{ slug: '', nombre: 'Todo' }, ...categorias].map((c) => {

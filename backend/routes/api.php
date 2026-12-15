@@ -13,6 +13,7 @@ use App\Modules\Core\Http\Controllers\CatalogoController;
 use App\Modules\Core\Http\Controllers\ComentarioController;
 use App\Modules\Core\Http\Controllers\FaqController;
 use App\Modules\Core\Http\Controllers\PedidoWhatsAppController;
+use App\Modules\Core\Http\Controllers\WhatsAppEmprendedorController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('core')->name('core.')->group(function () {
@@ -53,6 +54,9 @@ Route::prefix('core')->name('core.')->group(function () {
             Route::post('faqs', [FaqController::class, 'store'])->name('faqs.store');
             Route::put('faqs/{faq}', [FaqController::class, 'update'])->name('faqs.update');
             Route::delete('faqs/{faq}', [FaqController::class, 'destroy'])->name('faqs.destroy');
+            Route::get('whatsapp', [WhatsAppEmprendedorController::class, 'index'])->name('whatsapp.index');
+            Route::put('whatsapp', [WhatsAppEmprendedorController::class, 'updateTodos'])->name('whatsapp.todos');
+            Route::put('whatsapp/{emprendedor}', [WhatsAppEmprendedorController::class, 'update'])->whereNumber('emprendedor')->name('whatsapp.update');
         });
     });
 });

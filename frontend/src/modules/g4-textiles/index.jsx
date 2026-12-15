@@ -1,5 +1,4 @@
 import { Link, Route, Routes } from 'react-router'
-import { useAuth } from '../../core/auth/AuthContext'
 import ModuloCatalogo from '../../core/components/ModuloCatalogo'
 import { useApi } from '../../core/components/useApi'
 import { moduloPorSlug } from '../../core/config/modulos'
@@ -30,9 +29,7 @@ const LINEAS = [
 
 function CatalogoInicio() {
   const { datos } = useApi(`/${modulo.api}/catalogo`)
-  const { user } = useAuth()
   const items = datos?.data || []
-  const esAdminG4 = user?.rol === 'superadmin' || (user?.rol === 'admin_modulo' && user.bloques?.some((b) => b.codigo === 'G4'))
 
   return (
     <div className="g4t g4t-modulo">
@@ -63,11 +60,6 @@ function CatalogoInicio() {
             emprendedoras y emprendedores del bloque Textiles y Cuero. Cada compra se coordina
             directo por WhatsApp con quien la elabora.
           </p>
-          {esAdminG4 && (
-            <Link to="/textiles/admin/productos" className="g4t-boton shrink-0">
-              Panel de administración
-            </Link>
-          )}
         </div>
 
         {items.length > 0 && (

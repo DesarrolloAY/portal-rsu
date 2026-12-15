@@ -11,7 +11,7 @@ UPDATE emprendedores
    SET nombre_publico = 'Tiburcio Huillca (demo)', nombre_emprendimiento = 'Hierbas Huillca', slug = 'hierbas-huillca',
        descripcion = 'Hierbas, infusiones y preparados naturales cultivados en el Valle Sagrado.',
        historia = 'Emprendimiento familiar dedicado a cultivar y secar hierbas andinas de uso tradicional.',
-       telefono_whatsapp = '900000005'
+       telefono_whatsapp = '951209709'
  WHERE codigo = 'G6-E01' AND nombre_publico LIKE 'Por confirmar%';
 
 INSERT INTO consentimientos (id_emprendedor, publica_nombre, publica_foto, publica_whatsapp, fecha_otorgado, observacion)
